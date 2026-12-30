@@ -451,7 +451,7 @@
   }
 
   /* ===== binder: two coloured sheets (سبحان / حسام) ===== */
-  :root{ --desk:#0A100E; }
+  :root{ --paper:#112621; }
   body{ overflow-x:hidden; }
   body[data-barber="hesam"]{
     --ink:#0E1730;
@@ -465,31 +465,43 @@
     --taken:#4D5878;
     --taken-text:#9BA6C4;
     --danger:#C0606C;
+    --paper:#141F38;
   }
+  /* the two index tabs sit on the top edge of the paper below them */
   .binder-tabs{
     display:flex; justify-content:space-between; align-items:flex-end;
-    padding:10px 14px 0; background:var(--desk);
-    position:relative; z-index:3;
+    position:relative; z-index:2;
   }
   .bt{
     --tab:#16302B; --tab-ink:#E4C776;
     display:flex; align-items:center; gap:9px;
-    border:none; cursor:pointer; font-family:inherit; color:var(--tab-ink);
-    background:linear-gradient(rgba(6,10,9,.38), rgba(6,10,9,.38)), var(--tab);
-    border-radius:16px 16px 0 0;
-    height:50px; padding:6px 14px 6px 12px;
-    position:relative;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
-    transition:height .18s ease, background .18s ease;
+    border:1px solid rgba(255,255,255,.08); border-bottom:none;
+    cursor:pointer; font-family:inherit; color:var(--tab-ink);
+    background:linear-gradient(rgba(6,10,9,.30), rgba(6,10,9,.30)), var(--tab);
+    border-radius:14px 14px 0 0;
+    height:46px; padding:4px 14px 4px 12px;
+    transition:height .18s ease;
   }
   .bt[data-barber="hesam"]{ --tab:#1B2A4A; --tab-ink:#BCD8F6; }
   .bt.active{
-    height:70px; margin-bottom:-14px; padding:10px 14px 22px 12px;
-    background:var(--tab); z-index:4;
+    height:54px; padding-bottom:7px;
+    background:var(--paper);
+    margin-bottom:-1px; position:relative; z-index:3;
   }
   .bt:focus-visible{ outline:2px solid var(--tab-ink); outline-offset:2px; }
   .bt .bn{ font-size:14px; font-weight:800; opacity:.8; }
   .bt.active .bn{ opacity:1; }
+  .paper{
+    background:var(--paper);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    padding:6px 14px 18px;
+    min-height:120px;
+  }
+  body[data-barber="sobhan"] .paper{ border-top-right-radius:0; }
+  body[data-barber="hesam"] .paper{ border-top-left-radius:0; }
+  .paper > .section-label:first-child,
+  .paper #slotsWrap > .section-label:first-child{ margin-top:10px; }
   .av{
     width:38px; height:38px; border-radius:50%; overflow:hidden; flex:0 0 auto;
     display:flex; align-items:center; justify-content:center;
@@ -513,16 +525,12 @@
 </head>
 <body>
 <div class="app">
-  <div class="binder-tabs">
-    <button type="button" class="bt" id="bt-sobhan" data-barber="sobhan" aria-pressed="true"><span class="av"></span><span class="bn">سبحان</span></button>
-    <button type="button" class="bt" id="bt-hesam" data-barber="hesam" aria-pressed="false"><span class="av"></span><span class="bn">حسام</span></button>
-  </div>
   <div class="comb"></div>
   <header>
     <button id="tabAdmin" class="admin-icon-btn" title="پنل مدیریت" aria-label="پنل مدیریت">👔</button>
     <button id="storyBtn" class="story-icon-btn disabled" title="استوری" aria-label="استوری">📸</button>
     <h1>آرایشگاه سبحان</h1>
-    <p id="hdrSub">رزرو آنلاین نوبت با سبحان</p>
+    <p>رزرو آنلاین نوبت</p>
   </header>
   <nav class="tabs">
     <button id="tabBook" class="active">رزرو نوبت</button>
@@ -533,17 +541,33 @@
 
   <main id="mainBook">
     <div class="day-scroll" id="dayScroll"></div>
-    <div id="slotsWrap"></div>
+    <div class="binder-tabs">
+      <button type="button" class="bt" data-barber="sobhan" aria-pressed="true"><span class="av"></span><span class="bn">سبحان</span></button>
+      <button type="button" class="bt" data-barber="hesam" aria-pressed="false"><span class="av"></span><span class="bn">حسام</span></button>
+    </div>
+    <div class="paper"><div id="slotsWrap"></div></div>
   </main>
 
   <main id="mainPrices" style="display:none;">
-    <div class="section-label">نرخ خدمات</div>
-    <div class="price-list" id="priceListWrap"><div class="loading">در حال بارگذاری...</div></div>
+    <div class="binder-tabs">
+      <button type="button" class="bt" data-barber="sobhan" aria-pressed="true"><span class="av"></span><span class="bn">سبحان</span></button>
+      <button type="button" class="bt" data-barber="hesam" aria-pressed="false"><span class="av"></span><span class="bn">حسام</span></button>
+    </div>
+    <div class="paper">
+      <div class="section-label">نرخ خدمات</div>
+      <div class="price-list" id="priceListWrap"><div class="loading">در حال بارگذاری...</div></div>
+    </div>
   </main>
 
   <main id="mainGallery" style="display:none;">
-    <div class="section-label">آلبوم نمونه کارها</div>
-    <div class="gallery-grid" id="galleryWrap"><div class="loading">در حال بارگذاری...</div></div>
+    <div class="binder-tabs">
+      <button type="button" class="bt" data-barber="sobhan" aria-pressed="true"><span class="av"></span><span class="bn">سبحان</span></button>
+      <button type="button" class="bt" data-barber="hesam" aria-pressed="false"><span class="av"></span><span class="bn">حسام</span></button>
+    </div>
+    <div class="paper">
+      <div class="section-label">آلبوم نمونه کارها</div>
+      <div class="gallery-grid" id="galleryWrap"><div class="loading">در حال بارگذاری...</div></div>
+    </div>
   </main>
 
   <main id="mainMy" style="display:none;">
@@ -1636,17 +1660,17 @@ function avatarHTML(b){
 }
 function renderBinderTabs(){
   Object.keys(BARBERS).forEach(function(b){
-    var btn = document.getElementById('bt-'+b);
     var on = (b === currentBarber);
-    btn.classList.toggle('active', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.querySelector('.av').innerHTML = avatarHTML(b);
+    document.querySelectorAll('.bt[data-barber="'+b+'"]').forEach(function(btn){
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.querySelector('.av').innerHTML = avatarHTML(b);
+    });
   });
 }
 function applyBarberTheme(){
   document.body.setAttribute('data-barber', currentBarber);
   document.getElementById('themeColor').setAttribute('content', BARBERS[currentBarber].theme);
-  document.getElementById('hdrSub').textContent = 'رزرو آنلاین نوبت با ' + BARBERS[currentBarber].name;
   renderBinderTabs();
 }
 async function loadProfiles(){
